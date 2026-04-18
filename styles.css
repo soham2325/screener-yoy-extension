@@ -1,0 +1,363 @@
+/* Screener.in YoY Enhancer v3 — styles.css */
+
+/* ══════════════════════════════════════════════
+   SPLIT LAYOUT — push page when panel is open
+   ══════════════════════════════════════════════ */
+:root { --yoy-panel-w: 340px; }
+
+html.yoy-split body,
+html.yoy-split #body-wrap,
+html.yoy-split .container,
+html.yoy-split #main-wrap,
+html.yoy-split main,
+html.yoy-split #main {
+  max-width: calc(100% - var(--yoy-panel-w)) !important;
+  transition: max-width 0.32s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Clickable row cursor ──────────────────── */
+.yoy-clickable { cursor: pointer; }
+.yoy-clickable:hover { background: rgba(99,179,237,0.06) !important; }
+
+/* ── Inline YoY badges ─────────────────────── */
+.yoy-indicator {
+  font-size: 0.81em;
+  margin-left: 6px;
+  font-weight: 600;
+  display: inline-block;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.yoy-hi-pos { color: #2e7d32; }
+.yoy-pos    { color: #f9a825; }
+.yoy-turn   { color: #1565c0; font-style: italic; }
+.yoy-neg    { color: #c62828; }
+.yoy-hi-neg { color: #7f0000; font-weight: 800; }
+.yoy-muted  { color: #757575; }
+.yoy-em     { margin-right: 2px; font-style: normal; }
+
+/* ── Streak badges ─────────────────────────── */
+.yoy-streak {
+  display: inline-block;
+  font-size: 0.72em;
+  font-weight: 700;
+  margin-left: 5px;
+  padding: 1px 5px;
+  border-radius: 10px;
+  vertical-align: middle;
+  letter-spacing: 0.02em;
+}
+.yoy-streak-pos { background: rgba(46,125,50,0.15); color: #4ade80; border: 1px solid rgba(46,125,50,0.3); }
+.yoy-streak-neg { background: rgba(198,40,40,0.15); color: #f87171; border: 1px solid rgba(198,40,40,0.3); }
+
+/* ── Toggle button ─────────────────────────── */
+#yoy-toggle {
+  position: fixed;
+  right: 0; top: 50%;
+  transform: translateY(-50%);
+  z-index: 2147483637;
+  background: #1a1a2e;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-right: none;
+  width: 42px; height: 52px;
+  border-radius: 10px 0 0 10px;
+  cursor: pointer;
+  font-size: 19px;
+  box-shadow: -3px 0 16px rgba(0,0,0,0.3);
+  transition: background 0.2s, transform 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+html.yoy-split #yoy-toggle { right: var(--yoy-panel-w); transition: right 0.32s cubic-bezier(0.4,0,0.2,1); }
+#yoy-toggle:hover { background: #16213e; transform: translateY(-50%) scale(1.05); }
+
+/* ── Side panel — fixed right split ───────── */
+#yoy-side-panel {
+  position: fixed;
+  right: -340px; top: 0; bottom: 0;
+  width: 340px;
+  z-index: 2147483636;
+  background: #111827;
+  color: #e5e7eb;
+  border-left: 1px solid rgba(255,255,255,0.09);
+  box-shadow: -8px 0 36px rgba(0,0,0,0.5);
+  display: flex; flex-direction: column;
+  transition: right 0.32s cubic-bezier(0.4,0,0.2,1);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+#yoy-side-panel.yoy-open { right: 0; }
+
+/* ── Panel header ──────────────────────────── */
+.yoy-panel-hdr {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 13px 14px 12px;
+  background: #1a2234;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+  gap: 8px;
+}
+.yoy-panel-title { font-weight: 700; font-size: 13.5px; color: #f3f4f6; flex: 1; white-space: nowrap; }
+
+.yoy-hdr-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+.yoy-tool-btn {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  color: #cbd5e1;
+  cursor: pointer;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.yoy-tool-btn:hover  { background: rgba(255,255,255,0.14); color: #f1f5f9; }
+.yoy-tool-btn.active { background: rgba(251,191,36,0.18); color: #fbbf24; border-color: rgba(251,191,36,0.3); }
+
+.yoy-close {
+  background: transparent; border: none; color: #6b7280;
+  cursor: pointer; font-size: 14px; padding: 3px 6px;
+  border-radius: 6px; transition: color 0.15s, background 0.15s;
+  flex-shrink: 0;
+}
+.yoy-close:hover { color: #f3f4f6; background: rgba(255,255,255,0.1); }
+
+/* ── Scorecard ─────────────────────────────── */
+.yoy-scorecard {
+  margin: 10px 12px 6px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+}
+.sc-row {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 8px;
+}
+.sc-verdict { font-weight: 800; font-size: 15px; letter-spacing: 0.01em; }
+.sc-tally   { font-size: 12px; color: #6b7280; font-weight: 600; }
+.sc-dots    { display: flex; gap: 4px; flex-wrap: wrap; }
+.sc-dot {
+  width: 11px; height: 11px; border-radius: 3px;
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.sc-dot.sc-on { border-color: transparent; }
+
+/* ── Red flags ─────────────────────────────── */
+.yoy-flags { margin: 4px 12px 6px; display: flex; flex-direction: column; gap: 4px; }
+.yoy-flag {
+  display: flex; align-items: flex-start; gap: 6px;
+  background: rgba(239,83,80,0.07);
+  border: 1px solid rgba(239,83,80,0.18);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 11.5px; color: #fca5a5; line-height: 1.4;
+}
+.flag-ico { flex-shrink: 0; font-size: 12px; margin-top: 1px; }
+
+/* ── Collapsible metric groups ─────────────── */
+.yoy-group { border-bottom: 1px solid rgba(255,255,255,0.04); }
+.yoy-ghdr {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 14px;
+  cursor: pointer; user-select: none;
+  background: rgba(255,255,255,0.015);
+  transition: background 0.15s;
+}
+.yoy-ghdr:hover { background: rgba(255,255,255,0.05); }
+.yoy-gname { font-size: 10.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; }
+.yoy-gtog  { font-size: 11px; color: #4b5563; }
+
+/* ── Trends body ───────────────────────────── */
+.yoy-panel-body {
+  overflow-y: auto; padding: 4px 0 4px; flex: 1;
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.1) transparent;
+  min-height: 0;
+}
+.yoy-panel-body::-webkit-scrollbar { width: 4px; }
+.yoy-panel-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.13); border-radius: 4px; }
+
+.yoy-empty { color: #6b7280; text-align: center; padding: 24px 16px; font-size: 13px; }
+
+.yoy-row {
+  padding: 7px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  transition: background 0.12s;
+}
+
+.yoy-row-top { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.yoy-dir  { font-size: 15px; font-weight: 800; flex-shrink: 0; line-height: 1; }
+.yoy-lbl  { font-size: 12px; font-weight: 600; color: #d1d5db; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+.yoy-inv-tag { font-size: 9px; background: rgba(239,83,80,0.14); color: #ef9a9a; padding: 1px 5px; border-radius: 4px; flex-shrink: 0; }
+
+.yoy-row-bot { display: flex; align-items: center; gap: 8px; padding-left: 22px; flex-wrap: wrap; }
+.yoy-last { font-size: 11.5px; color: #93c5fd; font-weight: 600; }
+.yoy-cagr { font-size: 11px; font-weight: 600; background: rgba(255,255,255,0.06); padding: 1px 6px; border-radius: 20px; }
+.yoy-spark svg { display: block; overflow: visible; }
+
+/* ── Inline chart area ─────────────────────── */
+.yoy-chart-area {
+  flex-shrink: 0;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  background: #0d1117;
+  padding-bottom: 6px;
+}
+.yoy-chart-hdr {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 12px 4px;
+}
+.yoy-chart-title { font-size: 11.5px; font-weight: 700; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
+.yoy-chart-close {
+  background: transparent; border: none; color: #4b5563;
+  cursor: pointer; font-size: 12px; padding: 2px 5px; border-radius: 4px;
+  transition: color 0.15s, background 0.15s; flex-shrink: 0;
+}
+.yoy-chart-close:hover { color: #e2e8f0; background: rgba(255,255,255,0.08); }
+#yoy-inline-canvas { display: block; width: 100%; height: 180px; }
+
+/* ── AI section ────────────────────────────── */
+.yoy-ai-wrap {
+  flex-shrink: 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  background: #0f172a;
+  max-height: 46%;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.yoy-ai-hdr {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px 8px;
+  font-size: 13px; font-weight: 700; color: #e2e8f0;
+  flex-shrink: 0;
+}
+.yoy-ai-btns   { display: flex; gap: 6px; }
+.yoy-key-btn {
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px;
+  color: #cbd5e1; cursor: pointer; padding: 3px 8px; font-size: 12px;
+  transition: background 0.15s;
+}
+.yoy-key-btn:hover { background: rgba(255,255,255,0.14); }
+.yoy-analyze-btn {
+  background: #2563eb; border: none; border-radius: 6px;
+  color: #fff; cursor: pointer; padding: 4px 12px; font-size: 12px; font-weight: 600;
+  transition: background 0.15s, opacity 0.15s;
+}
+.yoy-analyze-btn:hover    { background: #1d4ed8; }
+.yoy-analyze-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ── API key form ──────────────────────────── */
+.yoy-key-form {
+  padding: 0 14px 10px;
+  font-size: 12px; color: #94a3b8; flex-shrink: 0;
+}
+.yoy-key-form p { margin: 0 0 6px; }
+.yoy-key-form a { color: #60a5fa; }
+.yoy-key-row { display: flex; gap: 6px; }
+.yoy-key-row input {
+  flex: 1; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 6px; color: #e2e8f0; padding: 5px 8px; font-size: 12px; outline: none;
+  font-family: inherit;
+}
+.yoy-key-row input:focus { border-color: #3b82f6; background: rgba(255,255,255,0.1); }
+.yoy-key-row button {
+  background: #3b82f6; border: none; border-radius: 6px;
+  color: #fff; cursor: pointer; padding: 5px 10px; font-size: 11.5px; font-weight: 700;
+  white-space: nowrap; transition: background 0.15s;
+}
+.yoy-key-row button:hover { background: #2563eb; }
+.hidden { display: none !important; }
+
+/* ── API key setup banner ──────────────────── */
+.ai-setup-banner {
+  margin: 6px 0;
+  padding: 16px 14px;
+  background: rgba(37,99,235,0.08);
+  border: 1px solid rgba(37,99,235,0.22);
+  border-radius: 10px;
+  text-align: center;
+}
+.ai-setup-icon  { font-size: 26px; margin-bottom: 8px; }
+.ai-setup-title { font-size: 13.5px; font-weight: 800; color: #93c5fd; margin-bottom: 6px; }
+.ai-setup-sub   { font-size: 11.5px; color: #64748b; line-height: 1.5; margin-bottom: 10px; }
+.ai-setup-link  {
+  display: inline-block;
+  font-size: 12px; font-weight: 600;
+  color: #60a5fa; text-decoration: none;
+  background: rgba(59,130,246,0.12);
+  padding: 4px 12px; border-radius: 20px;
+  border: 1px solid rgba(59,130,246,0.25);
+  transition: background 0.15s;
+}
+.ai-setup-link:hover { background: rgba(59,130,246,0.22); }
+
+/* ── AI result area ────────────────────────── */
+.yoy-ai-result {
+  overflow-y: auto; padding: 6px 14px 8px; flex: 1;
+  font-size: 12px; line-height: 1.65; color: #cbd5e1;
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.1) transparent;
+  min-height: 0;
+}
+.yoy-ai-result::-webkit-scrollbar { width: 3px; }
+.yoy-ai-result::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+
+.ai-ph        { color: #475569; font-style: italic; }
+.ai-err       { display:block; color: #f87171; padding: 4px 0; }
+.ai-loading   { color: #94a3b8; display: flex; align-items: center; gap: 6px; padding: 4px 0; }
+.ai-spin      { display: inline-block; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.ai-h         { color: #93c5fd; font-weight: 700; margin: 10px 0 3px; font-size: 12px; }
+.ai-b         { color: #cbd5e1; padding-left: 10px; margin: 2px 0; position: relative; }
+.ai-b::before { content: '•'; position: absolute; left: 2px; color: #475569; }
+.ai-content   { line-height: 1.65; }
+.ai-content strong { color: #e2e8f0; }
+
+/* ── Verdict badges ────────────────────────── */
+.ai-verdict {
+  display: inline-block;
+  font-weight: 800; font-size: 11.5px;
+  padding: 2px 9px; border-radius: 5px;
+  letter-spacing: 0.06em; vertical-align: middle;
+}
+.ai-buy   { background: rgba(74,222,128,0.16); color: #4ade80; border: 1px solid rgba(74,222,128,0.32); }
+.ai-hold  { background: rgba(251,191,36,0.16); color: #fbbf24; border: 1px solid rgba(251,191,36,0.32); }
+.ai-avoid { background: rgba(248,113,113,0.16); color: #f87171; border: 1px solid rgba(248,113,113,0.32); }
+
+/* ── AI follow-up ──────────────────────────── */
+.ai-followup {
+  margin-top: 12px; padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+.ai-q {
+  font-size: 11px; color: #60a5fa; font-weight: 600;
+  margin-bottom: 6px; padding: 4px 8px;
+  background: rgba(59,130,246,0.1); border-radius: 6px;
+  border-left: 2px solid #3b82f6;
+}
+
+/* ── Chat row ──────────────────────────────── */
+.yoy-chat-row {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 12px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  background: rgba(0,0,0,0.2);
+  flex-shrink: 0;
+}
+.yoy-chat-row input {
+  flex: 1; background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px; color: #e2e8f0;
+  padding: 5px 10px; font-size: 12px; outline: none; font-family: inherit;
+}
+.yoy-chat-row input:focus  { border-color: #3b82f6; background: rgba(255,255,255,0.1); }
+.yoy-chat-row input::placeholder { color: #4b5563; }
+.yoy-chat-row button {
+  background: #3b82f6; border: none; border-radius: 8px;
+  color: #fff; cursor: pointer; padding: 5px 11px;
+  font-size: 14px; font-weight: 700; flex-shrink: 0;
+  transition: background 0.15s; line-height: 1;
+}
+.yoy-chat-row button:hover    { background: #2563eb; }
+.yoy-chat-row button:disabled { opacity: 0.55; cursor: not-allowed; }

@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Screener.in YoY Enhancer",
+  "version": "2.0",
+  "description": "YoY badges, trend charts, and AI fundamental analysis for Screener.in",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "*://*.screener.in/*",
+    "https://api.openai.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.screener.in/*"],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
